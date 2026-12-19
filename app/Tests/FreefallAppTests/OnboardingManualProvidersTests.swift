@@ -26,3 +26,8 @@ import Testing
         #expect(known.contains(choice.value), "\(choice.value) is not in BrainLaunch.providers")
     }
 }
+
+@MainActor
+@Test func configureManuallyOffersClaudeCode() {
+    #expect(OnboardingView.manualProviders.contains { $0.value == "Claude Code" && $0.title == "Claude Code" })
+}

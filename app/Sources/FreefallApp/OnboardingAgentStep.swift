@@ -15,6 +15,9 @@ extension OnboardingView {
     static let manualProviders: [(value: String, title: String)] = [
         ("OpenAI", "OpenAI"), ("Anthropic", "Anthropic"), ("Gemini", "Gemini"),
         ("OpenRouter", "OpenRouter"), ("DeepSeek", "DeepSeek"), ("Local", "Ollama"),
+        // Keyless: the user's own signed-in Claude Code CLI. Listed here too so
+        // it can be picked when the signed-in card does not show (a probe timeout).
+        ("Claude Code", "Claude Code"),
     ]
 
     var chosen: BrainLaunch.Provider { BrainLaunch.provider(named: state.provider) }
@@ -217,7 +220,7 @@ extension OnboardingView {
                     .labelStyle(.titleAndIcon)
             }
             .buttonStyle(OBTextButton())
-            .obControl("Configure manually", hint: "An API key, kept in the Keychain, or a model running on this Mac",
+            .obControl("Configure manually", hint: "An API key, kept in the Keychain, your Claude Code sign-in, or a model running on this Mac",
                        value: showManual ? "Open" : "Closed")
             if showManual {
                 VStack(alignment: .leading, spacing: 10) {
@@ -226,6 +229,9 @@ extension OnboardingView {
                     if Self.manualProviders.contains(where: { $0.value == state.provider }) {
                         if state.provider == "Local" {
                             Text(BrainLaunch.localPullHint(model: state.model))
+                                .font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
+                        } else if chosen.keyAccount == nil {
+                            Text(chosen.keyHint)  // a keyless provider says what it needs instead of a key field
                                 .font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)
                         } else {
                             keyRow

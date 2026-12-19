@@ -105,6 +105,14 @@ import Testing
                                     liveOn: true, openAIKey: false).contains("to Anthropic and Google,"))
     }
 
+    /// Claude Code sends screenshots to Anthropic through the user's own
+    /// Claude Code CLI, with no key saved: it must never read as "stays on this Mac".
+    @Test func claudeCodeNamesAnthropicWithoutAKey() {
+        #expect(Disclosure.company(vendor: "claude-code") == "Anthropic")
+        #expect(Disclosure.recipients(provider: "Claude Code", liveProvider: nil, openAIKey: false) == ["Anthropic"])
+        #expect(Disclosure.recipient(spec: "claude-code:claude-haiku-5-5") == "Anthropic")
+    }
+
     /// The ChatGPT plan sends screenshots to OpenAI through the Codex CLI, with
     /// no OpenAI key saved: it must never read as "stays on this Mac".
     @Test func chatGPTPlanNamesOpenAIWithoutAKey() {
